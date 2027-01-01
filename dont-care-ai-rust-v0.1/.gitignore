@@ -1,0 +1,13 @@
+/target
+**.bin
+runs/
+
+# The Linux rootfs is ~12 MB of third-party Alpine distribution files.  It is
+# rebuilt reproducibly from the official release by aios/setup.sh (SHA-256
+# verified) instead of being committed, so the repo stays small and the
+# filesystem stays reproducible.
+/aios/rootfs/
+/aios/*.log
+/aios/*.pid
+/aios/*.png
+aios/vnc.passwd

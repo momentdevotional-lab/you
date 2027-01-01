@@ -1,0 +1,17 @@
+# Full MVP model: 5.84M params, 5.6 MB int8 (22% of the 25 MB budget).
+[app]
+name = "Don't Care AI"
+
+[model]
+vocab_size = 4096
+context_length = 256
+hidden_size = 256
+num_layers = 6
+num_heads = 8
+ffn_hidden_size = 1024
+positional_encoding = "absolute_learned"
+norm = "rmsnorm"
+activation = "gelu_tanh"
+tie_embeddings = true
+quantization = "int8"
+target_weight_size_mb = 25

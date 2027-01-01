@@ -1,0 +1,18 @@
+# MVP configuration: small enough to train on CPU in minutes, still a real
+# multi-layer Transformer.  1.05M params -> ~1.0 MB int8, well inside 25 MB.
+[app]
+name = "Don't Care AI"
+
+[model]
+vocab_size = 2048
+context_length = 64
+hidden_size = 128
+num_layers = 4
+num_heads = 4
+ffn_hidden_size = 512
+positional_encoding = "absolute_learned"
+norm = "rmsnorm"
+activation = "gelu_tanh"
+tie_embeddings = true
+quantization = "int8"
+target_weight_size_mb = 25

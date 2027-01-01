@@ -1,0 +1,19 @@
+[app]
+name = "Don't Care AI"
+sandbox_required = true
+
+[model]
+architecture = "decoder-only-transformer"
+vocab_size = 8192
+context_length = 1024
+hidden_size = 512
+num_layers = 24
+num_heads = 8
+num_kv_heads = 4
+ffn_hidden_size = 3442
+positional_encoding = "rope"
+norm = "rmsnorm"
+activation = "swiglu"
+tie_embeddings = true
+quantization = "int8"
+target_weight_size_mb = 160

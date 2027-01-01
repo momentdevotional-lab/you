@@ -1,0 +1,22 @@
+[app]
+name = "Don't Care AI"
+
+# Student architecture for knowledge distillation (v0.4).
+# 150,004,736 parameters, verified against Params::param_count by
+# `src/arch.rs::test_architecture_matches_constant`.
+#   per layer: 786,432 (GQA) + 3*512*3442 (SwiGLU) + 4*512 (norms) = 6,075,392
+#   embeddings (tied): 8192*512 = 4,194,304   positions: 0 (RoPE)   final norm: 1,024
+[model]
+vocab_size = 8192
+context_length = 1024
+hidden_size = 512
+num_layers = 24
+num_heads = 8
+num_kv_heads = 4
+ffn_hidden_size = 3442
+positional_encoding = "rope"
+norm = "rmsnorm"
+activation = "swiglu"
+tie_embeddings = true
+quantization = "int8"
+target_weight_size_mb = 160
