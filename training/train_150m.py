@@ -119,13 +119,28 @@ def main():
     if not seqs:
         raise SystemExit("All training sequences exceeded --ctx; increase --ctx.")
 
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
-    use_amp = dev == "cuda"
+    try:
+        import torch_xla.core.xla_model as xm
+        has_tpu = True
+    except ImportError:
+        xm = None
+        has_tpu = False
+
+    if has_tpu:
+        dev = xm.xla_device()
+        use_amp = False
+    elif torch.cuda.is_available():
+        dev = "cuda"
+        use_amp = True
+    else:
+        dev = "cpu"
+        use_amp = False
+
     model = DCAI150M(cfg).to(dev)
     pt_params = sum(p.numel() for p in model.parameters())
     rs_params = rust_export_param_count(cfg)
     print(
-        f"preset={a.preset} dev={dev} PyTorch_params={pt_params:,} "
+        f"preset={a.preset} dev={dev} tpu={has_tpu} PyTorch_params={pt_params:,} "
         f"Rust_export_params={rs_params:,} train_seqs={len(seqs)}/{len(rows)} "
         f"val_seqs={len(val_seqs)}/{len(val_rows)} vocab={tok.get_vocab_size()}",
         flush=True,
@@ -194,11 +209,16 @@ def main():
             with torch.amp.autocast("cuda", dtype=torch.float16, enabled=use_amp):
                 _, loss = model(X, Y)
             opt.zero_grad(set_to_none=True)
-            scaler.scale(loss).backward()
-            scaler.unscale_(opt)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            scaler.step(opt)
-            scaler.update()
+            if has_tpu:
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                xm.optimizer_step(opt, barrier=True)
+            else:
+                scaler.scale(loss).backward()
+                scaler.unscale_(opt)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                scaler.step(opt)
+                scaler.update()
             sched.step()
 
             rec = {"step": step, "loss": round(loss.item(), 4)}
