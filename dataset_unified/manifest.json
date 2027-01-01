@@ -1,0 +1,66 @@
+{
+  "train_rows": 480900,
+  "val_rows": 53433,
+  "train_shards": [
+    {
+      "file": "train_part01.jsonl.gz",
+      "rows": 125000,
+      "bytes": 80349590
+    },
+    {
+      "file": "train_part02.jsonl.gz",
+      "rows": 125000,
+      "bytes": 80165311
+    },
+    {
+      "file": "train_part03.jsonl.gz",
+      "rows": 125000,
+      "bytes": 80609419
+    },
+    {
+      "file": "train_part04.jsonl.gz",
+      "rows": 105900,
+      "bytes": 67931456
+    }
+  ],
+  "val_shards": [
+    {
+      "file": "val_part01.jsonl.gz",
+      "rows": 53433,
+      "bytes": 34509143
+    }
+  ],
+  "analysis": {
+    "total_rows": 534333,
+    "categories": {
+      "hard_math": 125000,
+      "programming_debugging": 125000,
+      "dataset_150k_complex": 110853,
+      "dataset_100k_premium": 93795,
+      "coding_debugging": 20000,
+      "general_chat": 15000,
+      "math": 14685,
+      "science_space_physics": 12000,
+      "web_design": 10000,
+      "web_search_tools": 8000
+    },
+    "sources": {
+      "AI-MO/NuminaMath-CoT": 125000,
+      "dataset_150k_complex": 110853,
+      "dataset_100k_premium": 93795,
+      "ise-uiuc/Magicoder-OSS-Instruct-75K": 75197,
+      "m-a-p/CodeFeedback-Filtered-Instruction": 49803,
+      "glaiveai/glaive-code-assistant": 30000,
+      "HuggingFaceH4/ultrachat_200k": 27000,
+      "microsoft/orca-math-word-problems-200k": 14685,
+      "glaiveai/glaive-function-calling-v2": 8000
+    },
+    "prompt_chars_avg": 762.5,
+    "prompt_chars_p50": 321,
+    "prompt_chars_p95": 2823,
+    "response_chars_avg": 1180.1,
+    "response_chars_p50": 994,
+    "response_chars_p95": 2796,
+    "unclosed_code_fences": 271
+  }
+}
