@@ -1,4 +1,4 @@
-# Don't Care AI — Rust Architecture, Unified 534K Dataset & Colab GPU Training
+# Version 2.1 — Rust Architecture, Unified 534K Dataset & Colab GPU Training
 
 Verified **534,333-row** unified dataset (with 250,000 hard mathematics & programming/debugging questions added), PyTorch Colab GPU trainer (`best.pt` saved in FP16), INT8 exporter (`DCAIQ8` `model.q8.bin` + `DCBPE2` `tokenizer.bpe`), and pure Rust Transformer runtime.
 
