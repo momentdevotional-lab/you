@@ -1,0 +1,30 @@
+{
+  "total_rows": 80000,
+  "train_rows": 72000,
+  "val_rows": 8000,
+  "rough_total_tokens": 39385852,
+  "categories": {
+    "general_chat": 15000,
+    "web_search_tools": 8000,
+    "science_space_physics": 12000,
+    "web_design": 10000,
+    "coding_debugging": 20000,
+    "math": 15000
+  },
+  "sources": {
+    "HuggingFaceH4/ultrachat_200k": 27000,
+    "glaiveai/glaive-function-calling-v2": 8000,
+    "glaiveai/glaive-code-assistant": 30000,
+    "microsoft/orca-math-word-problems-200k": 15000
+  },
+  "licenses": {
+    "glaiveai/glaive-code-assistant": "apache-2.0",
+    "microsoft/orca-math-word-problems-200k": "mit",
+    "glaiveai/glaive-function-calling-v2": "apache-2.0",
+    "HuggingFaceH4/ultrachat_200k": "mit"
+  },
+  "sha256": {
+    "train_80k.jsonl": "d4cb046fe283bf0481b4a29ebf6c55306d94aa91cf4355cb8b84b381ed17fb77",
+    "val_80k.jsonl": "b44ac1b7c08a6ab87383b420e939eafb6383d4cc9835b0832200a850a09e9892"
+  }
+}
