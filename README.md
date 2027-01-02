@@ -4,7 +4,6 @@ Verified **534,333-row** unified dataset (with 250,000 hard mathematics & progra
 
 ## Layout
 - `dataset_unified/` — **534,333-row** deduplicated, verified dataset split into GitHub-safe `.jsonl.gz` shards (`train_part01..04.jsonl.gz` = `480,900` rows, `val_part01.jsonl.gz` = `53,433` rows) + `manifest.json` with full analysis.
-- `dataset_80k.zip` / `dataset_100k_premium.zip` / `dataset_150k_complex_train.zip` (fixed: 2 malformed JSON lines removed) / `dataset_150k_complex_val.zip` — original component archives.
 - `dont-care-ai-rust-v0.1/` — Rust Transformer engine (`config/dcai23m.toml`, `src/arch.rs`, `DCAIQ8` INT8 loader/inference, `DCBPE2` tokenizer).
 - `training/` — Clean PyTorch GPU training & Rust export pipeline:
   - `requirements.txt` — minimal Python dependencies for Colab GPU.
