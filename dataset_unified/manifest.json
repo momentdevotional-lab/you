@@ -5,29 +5,29 @@
     {
       "file": "train_part01.jsonl.gz",
       "rows": 125000,
-      "bytes": 80349590
+      "bytes": 80280602
     },
     {
       "file": "train_part02.jsonl.gz",
       "rows": 125000,
-      "bytes": 80165311
+      "bytes": 80096456
     },
     {
       "file": "train_part03.jsonl.gz",
       "rows": 125000,
-      "bytes": 80609419
+      "bytes": 80539045
     },
     {
       "file": "train_part04.jsonl.gz",
       "rows": 105900,
-      "bytes": 67931456
+      "bytes": 67872927
     }
   ],
   "val_shards": [
     {
       "file": "val_part01.jsonl.gz",
       "rows": 53433,
-      "bytes": 34509143
+      "bytes": 34477986
     }
   ],
   "analysis": {
@@ -62,5 +62,6 @@
     "response_chars_p50": 994,
     "response_chars_p95": 2796,
     "unclosed_code_fences": 271
-  }
+  },
+  "cleaned_system_user_markers": 46874
 }
